@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "plaincraft-voicechat-auth-retry",
+  "version": "0.1.0-local",
+  "name": "PlainCraft Voice Chat Auth Retry",
+  "description": "Retries the Simple Voice Chat secret handshake after EasyAuth registration or login.",
+  "authors": [
+    "Codex"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "local.plaincraftvoicechatauthretry.PlainCraftVoicechatAuthRetryClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "voicechat": "*"
+  }
+}
