@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.7-SNAPSHOT'
+    id 'fabric-loom' version '1.16.3'
     id 'java'
 }
 
@@ -18,9 +18,15 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.minecraft_version}+build.3"
+    // 源码不引用 Yarn 命名，使用稳定的中间映射统一构建。
+    mappings "net.fabricmc:intermediary:${project.minecraft_version}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // 语音握手调用上游内部类，编译时需要明确版本的发行件。
+    def voicechatJar = providers.gradleProperty('voicechatJar')
+    if (!voicechatJar.isPresent() || !file(voicechatJar.get()).isFile()) {
+        throw new GradleException('请通过 -PvoicechatJar 指定 Voice Chat 的 Fabric 发行 JAR')
+    }
+    compileOnly files(voicechatJar.get())
 }
 
 java {
@@ -32,4 +38,15 @@ java {
 tasks.withType(JavaCompile).configureEach {
     it.options.release = 21
     it.options.encoding = "UTF-8"
+}
+
+// 原有自测是 main 入口，接入 check，避免 Gradle 默认 JUnit 扫描漏掉它。
+tasks.register('retryScheduleSelfTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'local.plaincraftvoicechatauthretry.VoicechatRetryScheduleSelfTest'
+}
+tasks.named('test') {
+    exclude '**/VoicechatRetryScheduleSelfTest.class'
+    dependsOn retryScheduleSelfTest
 }
