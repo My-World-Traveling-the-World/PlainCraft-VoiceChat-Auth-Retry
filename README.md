@@ -10,6 +10,8 @@
 ![Version 0.1.0-local](https://img.shields.io/badge/Version-0.1.0--local-2F81F7?style=flat-square)
 ![Environment Client](https://img.shields.io/badge/Env-%E5%AE%A2%E6%88%B7%E7%AB%AF-555555?style=flat-square)
 ![License MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+[![GitHub Stars](https://img.shields.io/github/stars/My-World-Traveling-the-World/PlainCraft-VoiceChat-Auth-Retry?style=flat-square)](https://github.com/My-World-Traveling-the-World/PlainCraft-VoiceChat-Auth-Retry/stargazers)
+[![GitHub Issues](https://img.shields.io/github/issues/My-World-Traveling-the-World/PlainCraft-VoiceChat-Auth-Retry?style=flat-square)](https://github.com/My-World-Traveling-the-World/PlainCraft-VoiceChat-Auth-Retry/issues)
 
 </div>
 
@@ -96,3 +98,12 @@ plaincraft-voicechat-auth-retry/
 ## 许可证
 
 [fabric.mod.json](src/main/resources/fabric.mod.json) 声明本模组使用 **MIT** 许可证（仓库根目录未单独放置 `LICENSE` 文件）。
+---
+
+## 🧩 云游四海生态
+
+本项目属于 **[云游四海（PlainCraft）](https://github.com/My-World-Traveling-the-World)** Minecraft 1.21.1 Fabric 开源模组生态：
+
+- 🌏 **[云游四海组织主页](https://github.com/My-World-Traveling-the-World)** — 全生态 44 个公开模组/组件索引与世界生成架构总览
+- 🔌 **[PlainCraft-Worldgen-API](https://github.com/My-World-Traveling-the-World/PlainCraft-Worldgen-API)** — 公共世界生成与负载协同前置契约（`roadweaver_api`）
+- 🌊 **[Streams-Reflowing](https://github.com/My-World-Traveling-the-World/Streams-Reflowing)** → 🏯 **[PlainCraft-Great-Wall](https://github.com/My-World-Traveling-the-World/PlainCraft-Great-Wall)** → 🛤️ **[Roadweaver-Remastered](https://github.com/My-World-Traveling-the-World/Roadweaver-Remastered)** — 主世界严格串行生成核心三部曲
